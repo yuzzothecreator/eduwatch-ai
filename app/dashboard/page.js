@@ -27,9 +27,18 @@ import {
   IconArrowRight,
   BrandLogo
 } from '@/components/icons';
+import ThemeToggle from '@/components/theme-toggle';
+import { useTheme } from '@/components/theme-provider';
+
+function readCssVar(name, fallback) {
+  if (typeof window === 'undefined') return fallback;
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+}
 
 // Chart component rendered with canvas
 function MiniChart({ data, type, colors }) {
+  const { theme } = useTheme();
   useEffect(() => {
     const canvas = document.getElementById(`chart-${type}`);
     if (!canvas || !data || data.length === 0) return;
@@ -40,6 +49,15 @@ function MiniChart({ data, type, colors }) {
     const padding = { top: 20, right: 20, bottom: 40, left: 45 };
     const chartWidth = width - padding.left - padding.right;
     const chartHeight = height - padding.top - padding.bottom;
+    const gridColor = readCssVar('--chart-grid', 'rgba(15,31,28,0.06)');
+    const labelColor = readCssVar('--chart-label', 'rgba(15,31,28,0.45)');
+    const lineColor = readCssVar('--chart-line', '#0f766e');
+    const lateColor = readCssVar('--chart-line-alt', '#d97706');
+    const fillTop = readCssVar('--chart-fill-top', 'rgba(15,118,110,0.18)');
+    const fillBot = readCssVar('--chart-fill-bot', 'rgba(15,118,110,0.01)');
+    const barBg = readCssVar('--chart-bar-bg', 'rgba(15,118,110,0.08)');
+    const textPrimary = readCssVar('--text-primary', '#0f1f1c');
+    const cardBg = readCssVar('--bg-card', '#ffffff');
 
     ctx.clearRect(0, 0, width, height);
 
@@ -52,7 +70,7 @@ function MiniChart({ data, type, colors }) {
       }));
 
       // Grid lines
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
         const y = padding.top + (i / 4) * chartHeight;
@@ -64,8 +82,8 @@ function MiniChart({ data, type, colors }) {
 
       // Gradient fill
       const gradient = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
-      gradient.addColorStop(0, 'rgba(99, 102, 241, 0.2)');
-      gradient.addColorStop(1, 'rgba(99, 102, 241, 0.01)');
+      gradient.addColorStop(0, fillTop);
+      gradient.addColorStop(1, fillBot);
 
       ctx.beginPath();
       ctx.moveTo(points[0].x, height - padding.bottom);
@@ -77,7 +95,7 @@ function MiniChart({ data, type, colors }) {
 
       // Line
       ctx.beginPath();
-      ctx.strokeStyle = '#6366f1';
+      ctx.strokeStyle = lineColor;
       ctx.lineWidth = 2.5;
       ctx.lineJoin = 'round';
       points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
@@ -89,7 +107,7 @@ function MiniChart({ data, type, colors }) {
         y: padding.top + chartHeight - ((d.late || 0) / maxVal) * chartHeight,
       }));
       ctx.beginPath();
-      ctx.strokeStyle = '#f59e0b';
+      ctx.strokeStyle = lateColor;
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 5]);
       latePoints.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
@@ -99,18 +117,18 @@ function MiniChart({ data, type, colors }) {
       // Dots
       points.forEach(p => {
         ctx.beginPath();
-        ctx.fillStyle = '#6366f1';
+        ctx.fillStyle = lineColor;
         ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
         ctx.fill();
         ctx.beginPath();
-        ctx.fillStyle = '#0a0a1a';
+        ctx.fillStyle = cardBg;
         ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
         ctx.fill();
       });
 
       // Labels
-      ctx.fillStyle = 'rgba(255,255,255,0.4)';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = labelColor;
+      ctx.font = '11px Outfit, sans-serif';
       ctx.textAlign = 'center';
       data.forEach((d, i) => {
         const x = padding.left + (i / (data.length - 1 || 1)) * chartWidth;
@@ -127,13 +145,13 @@ function MiniChart({ data, type, colors }) {
 
       // Legend
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#6366f1';
+      ctx.fillStyle = lineColor;
       ctx.fillRect(width - 160, 8, 10, 10);
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillStyle = labelColor;
       ctx.fillText('On Time', width - 145, 17);
-      ctx.fillStyle = '#f59e0b';
+      ctx.fillStyle = lateColor;
       ctx.fillRect(width - 80, 8, 10, 10);
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillStyle = labelColor;
       ctx.fillText('Late', width - 65, 17);
 
     } else if (type === 'bar') {
@@ -143,7 +161,7 @@ function MiniChart({ data, type, colors }) {
       const gap = (chartWidth - barWidth * data.length) / (data.length + 1);
 
       // Grid
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = gridColor;
       for (let i = 0; i <= 4; i++) {
         const y = padding.top + (i / 4) * chartHeight;
         ctx.beginPath();
@@ -158,23 +176,23 @@ function MiniChart({ data, type, colors }) {
         const onTimeH = ((d.on_time || 0) / maxVal) * chartHeight;
 
         // Total bar (background)
-        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillStyle = barBg;
         ctx.beginPath();
         ctx.roundRect(x, padding.top + chartHeight - h, barWidth, h, [4, 4, 0, 0]);
         ctx.fill();
 
         // On-time bar
         const barGradient = ctx.createLinearGradient(0, padding.top + chartHeight - onTimeH, 0, padding.top + chartHeight);
-        barGradient.addColorStop(0, '#6366f1');
-        barGradient.addColorStop(1, '#4338ca');
+        barGradient.addColorStop(0, lineColor);
+        barGradient.addColorStop(1, readCssVar('--primary-800', '#115e59'));
         ctx.fillStyle = barGradient;
         ctx.beginPath();
         ctx.roundRect(x, padding.top + chartHeight - onTimeH, barWidth, onTimeH, [4, 4, 0, 0]);
         ctx.fill();
 
         // Label
-        ctx.fillStyle = 'rgba(255,255,255,0.4)';
-        ctx.font = '10px Inter, sans-serif';
+        ctx.fillStyle = labelColor;
+        ctx.font = '10px Outfit, sans-serif';
         ctx.textAlign = 'center';
         const label = (d.department || '').split(' ').slice(0, 2).join(' ');
         ctx.fillText(label, x + barWidth / 2, height - 10);
@@ -182,8 +200,8 @@ function MiniChart({ data, type, colors }) {
 
       // Y axis
       ctx.textAlign = 'right';
-      ctx.fillStyle = 'rgba(255,255,255,0.4)';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = labelColor;
+      ctx.font = '11px Outfit, sans-serif';
       for (let i = 0; i <= 4; i++) {
         const y = padding.top + (i / 4) * chartHeight;
         ctx.fillText(Math.round(maxVal - (i / 4) * maxVal), padding.left - 8, y + 4);
@@ -196,7 +214,7 @@ function MiniChart({ data, type, colors }) {
       const centerY = height / 2;
       const radius = Math.min(chartWidth, chartHeight) / 2 - 10;
       const innerRadius = radius * 0.6;
-      const doughnutColors = ['#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4', '#10b981'];
+      const doughnutColors = ['#e11d48', '#d97706', '#0e7490', '#0891b2', '#059669'];
 
       let startAngle = -Math.PI / 2;
       data.forEach((d, i) => {
@@ -211,13 +229,12 @@ function MiniChart({ data, type, colors }) {
       });
 
       // Center text
-      ctx.fillStyle = 'var(--text-primary)';
-      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.font = 'bold 28px Outfit, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#f1f5f9';
+      ctx.fillStyle = textPrimary;
       ctx.fillText(total, centerX, centerY + 5);
-      ctx.font = '11px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.font = '11px Outfit, sans-serif';
+      ctx.fillStyle = labelColor;
       ctx.fillText('Total Alerts', centerX, centerY + 22);
 
       // Legend
@@ -227,14 +244,14 @@ function MiniChart({ data, type, colors }) {
       data.forEach((d, i) => {
         ctx.fillStyle = doughnutColors[i % doughnutColors.length];
         ctx.fillRect(legendX, legendY - 8, 8, 8);
-        ctx.fillStyle = 'rgba(255,255,255,0.5)';
-        ctx.font = '10px Inter, sans-serif';
+        ctx.fillStyle = labelColor;
+        ctx.font = '10px Outfit, sans-serif';
         const label = d.type.replace('_', ' ');
         ctx.fillText(`${label} (${d.count})`, legendX + 12, legendY);
         legendX += ctx.measureText(`${label} (${d.count})`).width + 24;
       });
     }
-  }, [data, type]);
+  }, [data, type, theme]);
 
   return <canvas id={`chart-${type}`} style={{ width: '100%', height: '260px' }} />;
 }
@@ -392,6 +409,7 @@ export default function AdminDashboard() {
           <div className="header-time">
             {currentTime.toLocaleTimeString('en-US', { hour12: false })}
           </div>
+          <ThemeToggle />
           <button className="header-btn" onClick={fetchData} title="Refresh">
             <IconRefresh size={18} />
           </button>
@@ -711,7 +729,7 @@ export default function AdminDashboard() {
                         <span className={`status-badge ${status}`} style={{ minWidth: '100px' }}>
                           <span className="status-dot"></span>{status.replace('_', ' ')}
                         </span>
-                        <div style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ flex: 1, height: '6px', background: 'var(--ring-track)', borderRadius: '3px', overflow: 'hidden' }}>
                           <div style={{
                             height: '100%',
                             width: `${Math.min(100, (count / Math.max(overview.totalSessionsToday || 1, 1)) * 100)}%`,

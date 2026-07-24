@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BrandLogo, IconLock, IconArrowRight, IconAlertTriangle } from '@/components/icons';
+import ThemeToggle from '@/components/theme-toggle';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -55,11 +56,14 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
+      <div className="theme-toggle-float">
+        <ThemeToggle />
+      </div>
       <div className="login-container">
         <div className="login-card glass-card">
           <div className="login-brand">
             <div className="login-brand-icon">
-              <BrandLogo size={38} />
+              <BrandLogo size={56} />
             </div>
             <h1>EduWatch AI</h1>
             <p>Academic Session Monitoring Platform</p>

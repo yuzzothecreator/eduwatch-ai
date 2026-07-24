@@ -4,6 +4,7 @@ node_modules/
 # Next.js
 .next/
 out/
+.next
 
 # Local JSON database (regenerate with: npm run seed)
 eduwatch-data.json

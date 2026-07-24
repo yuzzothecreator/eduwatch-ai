@@ -21,6 +21,7 @@ import {
   IconClock,
   IconSiren
 } from '@/components/icons';
+import ThemeToggle from '@/components/theme-toggle';
 
 export default function TeacherDashboard() {
   const router = useRouter();
@@ -195,6 +196,7 @@ export default function TeacherDashboard() {
           <div className="header-time">
             {currentTime.toLocaleTimeString('en-US', { hour12: false })}
           </div>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -508,7 +510,7 @@ export default function TeacherDashboard() {
                             {item.value}/{item.total} ({Math.round((item.value / item.total) * 100)}%)
                           </span>
                         </div>
-                        <div style={{ height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ height: '8px', background: 'var(--ring-track)', borderRadius: '4px', overflow: 'hidden' }}>
                           <div style={{
                             height: '100%', width: `${(item.value / item.total) * 100}%`,
                             background: item.color, borderRadius: '4px',
@@ -542,12 +544,12 @@ export default function TeacherDashboard() {
                         </span>
                         <div style={{ width: '100%', maxWidth: '40px', position: 'relative' }}>
                           <div style={{
-                            height: `${h}px`, background: 'rgba(255,255,255,0.05)',
+                            height: `${h}px`, background: 'var(--ring-track)',
                             borderRadius: '6px 6px 0 0', position: 'relative', overflow: 'hidden',
                           }}>
                             <div style={{
                               position: 'absolute', bottom: 0, width: '100%', height: `${onTimeH}px`,
-                              background: 'linear-gradient(180deg, #6366f1, #4338ca)',
+                              background: 'linear-gradient(180deg, var(--primary-400), var(--primary-500))',
                               borderRadius: '6px 6px 0 0',
                             }}></div>
                           </div>

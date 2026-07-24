@@ -304,19 +304,29 @@ export function IconWifi({ size = 20, color = 'currentColor' }) {
   );
 }
 
-// Brand logo component
+export function IconSun({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+export function IconMoon({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z" />
+    </svg>
+  );
+}
+
 export function BrandLogo({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
-      <defs>
-        <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366f1" />
-          <stop offset="100%" stopColor="#8b5cf6" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="10" fill="url(#brandGrad)" />
-      <path d="M20 9L9 15.5v4l11 6.5 11-6.5v-4L20 9z" fill="white" opacity="0.9" />
-      <path d="M9 19.5l11 6.5 11-6.5v4L20 30.5 9 24v-4.5z" fill="white" opacity="0.6" />
+      <rect width="40" height="40" rx="12" fill="#0f766e" />
+      <path d="M20 9L9 15.5v4l11 6.5 11-6.5v-4L20 9z" fill="white" opacity="0.95" />
+      <path d="M9 19.5l11 6.5 11-6.5v4L20 30.5 9 24v-4.5z" fill="white" opacity="0.55" />
     </svg>
   );
 }

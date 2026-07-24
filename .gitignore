@@ -5,6 +5,9 @@ node_modules/
 .next/
 out/
 
+# Local JSON database (regenerate with: npm run seed)
+eduwatch-data.json
+
 # Env / secrets
 .env
 .env*.local

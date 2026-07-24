@@ -324,7 +324,7 @@ export function IconMoon({ size = 20, color = 'currentColor' }) {
 export function BrandLogo({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
-      <rect width="40" height="40" rx="12" fill="#0f766e" />
+      <rect width="40" height="40" rx="12" fill="#1d4ed8" />
       <path d="M20 9L9 15.5v4l11 6.5 11-6.5v-4L20 9z" fill="white" opacity="0.95" />
       <path d="M9 19.5l11 6.5 11-6.5v4L20 30.5 9 24v-4.5z" fill="white" opacity="0.55" />
     </svg>

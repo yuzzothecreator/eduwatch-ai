@@ -49,15 +49,15 @@ function MiniChart({ data, type, colors }) {
     const padding = { top: 20, right: 20, bottom: 40, left: 45 };
     const chartWidth = width - padding.left - padding.right;
     const chartHeight = height - padding.top - padding.bottom;
-    const gridColor = readCssVar('--chart-grid', 'rgba(15,31,28,0.06)');
-    const labelColor = readCssVar('--chart-label', 'rgba(15,31,28,0.45)');
-    const lineColor = readCssVar('--chart-line', '#0f766e');
+    const lineColor = readCssVar('--chart-line', '#1d4ed8');
     const lateColor = readCssVar('--chart-line-alt', '#d97706');
-    const fillTop = readCssVar('--chart-fill-top', 'rgba(15,118,110,0.18)');
-    const fillBot = readCssVar('--chart-fill-bot', 'rgba(15,118,110,0.01)');
-    const barBg = readCssVar('--chart-bar-bg', 'rgba(15,118,110,0.08)');
-    const textPrimary = readCssVar('--text-primary', '#0f1f1c');
+    const fillTop = readCssVar('--chart-fill-top', 'rgba(29,78,216,0.18)');
+    const fillBot = readCssVar('--chart-fill-bot', 'rgba(29,78,216,0.01)');
+    const barBg = readCssVar('--chart-bar-bg', 'rgba(29,78,216,0.08)');
+    const textPrimary = readCssVar('--text-primary', '#0f172a');
     const cardBg = readCssVar('--bg-card', '#ffffff');
+    const gridColor = readCssVar('--chart-grid', 'rgba(15,23,42,0.06)');
+    const labelColor = readCssVar('--chart-label', 'rgba(15,23,42,0.45)');
 
     ctx.clearRect(0, 0, width, height);
 
@@ -184,7 +184,7 @@ function MiniChart({ data, type, colors }) {
         // On-time bar
         const barGradient = ctx.createLinearGradient(0, padding.top + chartHeight - onTimeH, 0, padding.top + chartHeight);
         barGradient.addColorStop(0, lineColor);
-        barGradient.addColorStop(1, readCssVar('--primary-800', '#115e59'));
+        barGradient.addColorStop(1, readCssVar('--primary-800', '#1e3a8a'));
         ctx.fillStyle = barGradient;
         ctx.beginPath();
         ctx.roundRect(x, padding.top + chartHeight - onTimeH, barWidth, onTimeH, [4, 4, 0, 0]);
@@ -214,7 +214,7 @@ function MiniChart({ data, type, colors }) {
       const centerY = height / 2;
       const radius = Math.min(chartWidth, chartHeight) / 2 - 10;
       const innerRadius = radius * 0.6;
-      const doughnutColors = ['#e11d48', '#d97706', '#0e7490', '#0891b2', '#059669'];
+      const doughnutColors = ['#e11d48', '#d97706', '#0369a1', '#0284c7', '#059669'];
 
       let startAngle = -Math.PI / 2;
       data.forEach((d, i) => {

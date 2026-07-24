@@ -1,6 +1,6 @@
 /* ============================================
    EDUWATCH AI — Professional Dual Theme
-   Teal trust system · Light default · Dark toggle
+   Navy sapphire · Light default · Dark toggle
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
@@ -8,60 +8,60 @@
 /* ── Light (default) ── */
 :root,
 [data-theme='light'] {
-  --primary-50: #f0fdfa;
-  --primary-100: #ccfbf1;
-  --primary-200: #99f6e4;
-  --primary-300: #5eead4;
-  --primary-400: #2dd4bf;
-  --primary-500: #0f766e;
-  --primary-600: #0d9488;
-  --primary-700: #0f766e;
-  --primary-800: #115e59;
-  --primary-900: #134e4a;
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #1d4ed8;
+  --primary-600: #2563eb;
+  --primary-700: #1e40af;
+  --primary-800: #1e3a8a;
+  --primary-900: #172554;
 
   --accent-gold: #d97706;
   --accent-emerald: #059669;
-  --accent-cyan: #0891b2;
+  --accent-cyan: #0284c7;
   --accent-rose: #e11d48;
-  --accent-violet: #0e7490;
+  --accent-violet: #0369a1;
 
-  --bg-primary: #f4faf8;
+  --bg-primary: #f3f6fb;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #e8f5f1;
+  --bg-tertiary: #e8eef8;
   --bg-card: #ffffff;
-  --bg-glass: #f0f7f5;
-  --bg-glass-hover: #e6f2ee;
-  --bg-sidebar: #0c2e2a;
-  --bg-sidebar-text: #e8f5f1;
-  --bg-sidebar-muted: #8aabb0;
-  --bg-header: rgba(255, 255, 255, 0.85);
+  --bg-glass: #eef2f8;
+  --bg-glass-hover: #e4ebf5;
+  --bg-sidebar: #0f172a;
+  --bg-sidebar-text: #e8eef8;
+  --bg-sidebar-muted: #94a3b8;
+  --bg-header: rgba(255, 255, 255, 0.88);
 
-  --text-primary: #0f1f1c;
-  --text-secondary: #3d5c56;
-  --text-muted: #6b8a84;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
   --text-inverse: #ffffff;
   --text-on-primary: #ffffff;
 
-  --border-subtle: rgba(15, 118, 110, 0.08);
-  --border-default: rgba(15, 118, 110, 0.14);
-  --border-active: rgba(15, 118, 110, 0.45);
+  --border-subtle: rgba(29, 78, 216, 0.08);
+  --border-default: rgba(29, 78, 216, 0.14);
+  --border-active: rgba(29, 78, 216, 0.45);
 
-  --shadow-sm: 0 1px 2px rgba(15, 31, 28, 0.04);
-  --shadow-md: 0 4px 16px rgba(15, 31, 28, 0.06);
-  --shadow-lg: 0 12px 32px rgba(15, 31, 28, 0.08);
-  --shadow-xl: 0 20px 48px rgba(15, 31, 28, 0.1);
-  --shadow-glow: 0 8px 24px rgba(15, 118, 110, 0.12);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0 20px 48px rgba(15, 23, 42, 0.1);
+  --shadow-glow: 0 8px 24px rgba(29, 78, 216, 0.12);
 
-  --chart-grid: rgba(15, 31, 28, 0.06);
-  --chart-label: rgba(15, 31, 28, 0.45);
-  --chart-line: #0f766e;
+  --chart-grid: rgba(15, 23, 42, 0.06);
+  --chart-label: rgba(15, 23, 42, 0.45);
+  --chart-line: #1d4ed8;
   --chart-line-alt: #d97706;
-  --chart-fill-top: rgba(15, 118, 110, 0.18);
-  --chart-fill-bot: rgba(15, 118, 110, 0.01);
-  --chart-bar-bg: rgba(15, 118, 110, 0.08);
-  --ring-track: rgba(15, 118, 110, 0.1);
-  --confidence-track: rgba(15, 118, 110, 0.12);
-  --scrollbar: rgba(15, 118, 110, 0.2);
+  --chart-fill-top: rgba(29, 78, 216, 0.18);
+  --chart-fill-bot: rgba(29, 78, 216, 0.01);
+  --chart-bar-bg: rgba(29, 78, 216, 0.08);
+  --ring-track: rgba(29, 78, 216, 0.1);
+  --confidence-track: rgba(29, 78, 216, 0.12);
+  --scrollbar: rgba(29, 78, 216, 0.2);
 
   --space-xs: 4px;
   --space-sm: 8px;
@@ -90,56 +90,56 @@
 
 /* ── Dark ── */
 [data-theme='dark'] {
-  --primary-50: #134e4a;
-  --primary-100: #115e59;
-  --primary-200: #0f766e;
-  --primary-300: #14b8a6;
-  --primary-400: #2dd4bf;
-  --primary-500: #2dd4bf;
-  --primary-600: #5eead4;
-  --primary-700: #99f6e4;
-  --primary-800: #ccfbf1;
-  --primary-900: #f0fdfa;
+  --primary-50: #172554;
+  --primary-100: #1e3a8a;
+  --primary-200: #1e40af;
+  --primary-300: #3b82f6;
+  --primary-400: #60a5fa;
+  --primary-500: #60a5fa;
+  --primary-600: #93c5fd;
+  --primary-700: #bfdbfe;
+  --primary-800: #dbeafe;
+  --primary-900: #eff6ff;
 
   --accent-gold: #fbbf24;
   --accent-emerald: #34d399;
-  --accent-cyan: #22d3ee;
+  --accent-cyan: #38bdf8;
   --accent-rose: #fb7185;
-  --accent-violet: #67e8f9;
+  --accent-violet: #7dd3fc;
 
-  --bg-primary: #071412;
-  --bg-secondary: #0c1f1c;
-  --bg-tertiary: #122a26;
-  --bg-card: #0e221f;
+  --bg-primary: #070b14;
+  --bg-secondary: #0c1220;
+  --bg-tertiary: #141c2e;
+  --bg-card: #0e1524;
   --bg-glass: rgba(255, 255, 255, 0.03);
   --bg-glass-hover: rgba(255, 255, 255, 0.06);
-  --bg-sidebar: #050e0c;
-  --bg-sidebar-text: #e8f5f1;
-  --bg-sidebar-muted: #6b8a84;
-  --bg-header: rgba(7, 20, 18, 0.88);
+  --bg-sidebar: #060912;
+  --bg-sidebar-text: #e8eef8;
+  --bg-sidebar-muted: #64748b;
+  --bg-header: rgba(7, 11, 20, 0.9);
 
-  --text-primary: #eef8f5;
-  --text-secondary: #a7c4bd;
-  --text-muted: #6b8a84;
-  --text-inverse: #0f1f1c;
-  --text-on-primary: #042f2e;
+  --text-primary: #eef2ff;
+  --text-secondary: #a8b6cf;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+  --text-on-primary: #0b1220;
 
   --border-subtle: rgba(255, 255, 255, 0.06);
   --border-default: rgba(255, 255, 255, 0.1);
-  --border-active: rgba(45, 212, 191, 0.45);
+  --border-active: rgba(96, 165, 250, 0.45);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
   --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 8px 28px rgba(45, 212, 191, 0.1);
+  --shadow-glow: 0 8px 28px rgba(96, 165, 250, 0.12);
 
   --chart-grid: rgba(255, 255, 255, 0.06);
   --chart-label: rgba(255, 255, 255, 0.4);
-  --chart-line: #2dd4bf;
+  --chart-line: #60a5fa;
   --chart-line-alt: #fbbf24;
-  --chart-fill-top: rgba(45, 212, 191, 0.2);
-  --chart-fill-bot: rgba(45, 212, 191, 0.01);
+  --chart-fill-top: rgba(96, 165, 250, 0.2);
+  --chart-fill-bot: rgba(96, 165, 250, 0.01);
   --chart-bar-bg: rgba(255, 255, 255, 0.05);
   --ring-track: rgba(255, 255, 255, 0.08);
   --confidence-track: rgba(255, 255, 255, 0.1);
@@ -179,17 +179,17 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(15, 118, 110, 0.07) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(8, 145, 178, 0.05) 0%, transparent 50%),
-    linear-gradient(180deg, transparent 0%, rgba(15, 118, 110, 0.02) 100%);
+    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(29, 78, 216, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(2, 132, 199, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, transparent 0%, rgba(29, 78, 216, 0.02) 100%);
   pointer-events: none;
   z-index: 0;
 }
 
 [data-theme='dark'] body::before {
   background:
-    radial-gradient(ellipse 70% 45% at 10% 0%, rgba(45, 212, 191, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(8, 145, 178, 0.05) 0%, transparent 45%);
+    radial-gradient(ellipse 70% 45% at 10% 0%, rgba(96, 165, 250, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(56, 189, 248, 0.05) 0%, transparent 45%);
 }
 
 a { color: var(--primary-500); text-decoration: none; }
@@ -392,9 +392,9 @@ a:hover { color: var(--primary-600); }
 }
 
 .sidebar-link.active {
-  background: rgba(45, 212, 191, 0.12);
-  color: #5eead4;
-  border-color: rgba(45, 212, 191, 0.18);
+  background: rgba(96, 165, 250, 0.12);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.18);
 }
 
 .sidebar-link-icon {
@@ -437,7 +437,7 @@ a:hover { color: var(--primary-600); }
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #0f766e, #0891b2);
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -996,8 +996,8 @@ a:hover { color: var(--primary-600); }
   position: relative;
   z-index: 1;
   background:
-    radial-gradient(ellipse 70% 50% at 20% 20%, rgba(15, 118, 110, 0.1) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(8, 145, 178, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse 70% 50% at 20% 20%, rgba(29, 78, 216, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(2, 132, 199, 0.08) 0%, transparent 45%),
     var(--bg-primary);
 }
 
@@ -1116,7 +1116,7 @@ a:hover { color: var(--primary-600); }
 }
 
 [data-theme='dark'] .btn-primary {
-  color: #042f2e;
+  color: #0b1220;
 }
 
 .btn-full { width: 100%; }

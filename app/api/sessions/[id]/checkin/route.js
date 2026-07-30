@@ -13,6 +13,22 @@ export async function POST(request, { params }) {
     const now = new Date();
     const todayDate = now.toISOString().split('T')[0];
 
+    if (body.latitude == null || body.longitude == null) {
+      return NextResponse.json(
+        {
+          error:
+            'GPS location is required for check-in. Enable location access and try again.',
+        },
+        { status: 400 }
+      );
+    }
+
+    const latitude = Number(body.latitude);
+    const longitude = Number(body.longitude);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      return NextResponse.json({ error: 'Invalid GPS coordinates' }, { status: 400 });
+    }
+
     // Get the session
     const session = findOne('sessions', { id: parseInt(id) });
     if (!session || session.teacher_id !== auth.user.id) {
@@ -32,15 +48,15 @@ export async function POST(request, { params }) {
     else if (delayMinutes > 5) status = 'late';
 
     const teacherLocation = {
-      latitude: body.latitude || null,
-      longitude: body.longitude || null,
+      latitude,
+      longitude,
       wifiSSID: body.wifiSSID || null,
     };
 
     // Calculate distance from venue
     let distance = null;
     let venueVerified = false;
-    if (teacherLocation.latitude && venue) {
+    if (venue) {
       distance = haversineDistance(
         teacherLocation.latitude, teacherLocation.longitude,
         venue.latitude, venue.longitude

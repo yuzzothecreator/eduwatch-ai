@@ -40,6 +40,9 @@ export default function TeacherDashboard() {
 
   const fetchData = useCallback(async () => {
     try {
+      // Keep monitor running even from teacher portal
+      fetch('/api/monitor/scan', { method: 'POST' }).catch(() => {});
+
       const [meRes, teacherRes] = await Promise.all([
         fetch('/api/auth/me'),
         fetch('/api/teacher'),
@@ -74,29 +77,24 @@ export default function TeacherDashboard() {
     setCheckinResult(null);
 
     try {
-      // Get GPS location
-      let latitude = null, longitude = null;
-      
-      if (navigator.geolocation) {
-        try {
-          const position = await new Promise((resolve, reject) => {
-            navigator.geolocation.getCurrentPosition(resolve, reject, {
-              enableHighAccuracy: true,
-              timeout: 10000,
-            });
-          });
-          latitude = position.coords.latitude;
-          longitude = position.coords.longitude;
-        } catch {
-          // Simulate location near UDSM for demo
-          latitude = -6.7724 + (Math.random() - 0.5) * 0.001;
-          longitude = 39.2400 + (Math.random() - 0.5) * 0.001;
-        }
-      } else {
-        // Simulate
-        latitude = -6.7724 + (Math.random() - 0.5) * 0.001;
-        longitude = 39.2400 + (Math.random() - 0.5) * 0.001;
+      if (!navigator.geolocation) {
+        setCheckinResult({
+          sessionId,
+          error: 'GPS is not supported on this device. Check-in requires a real location.',
+        });
+        return;
       }
+
+      const position = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0,
+        });
+      });
+
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
 
       const res = await fetch(`/api/sessions/${sessionId}/checkin`, {
         method: 'POST',
@@ -105,10 +103,22 @@ export default function TeacherDashboard() {
       });
 
       const result = await res.json();
+      if (!res.ok) {
+        setCheckinResult({ sessionId, error: result.error || 'Check-in failed' });
+        return;
+      }
       setCheckinResult({ sessionId, ...result });
       fetchData();
     } catch (err) {
-      setCheckinResult({ sessionId, error: err.message });
+      const geoDenied =
+        err?.code === 1 ||
+        /denied|permission/i.test(err?.message || '');
+      setCheckinResult({
+        sessionId,
+        error: geoDenied
+          ? 'Location permission denied. Allow GPS access to check in.'
+          : err.message || 'Could not get GPS location',
+      });
     } finally {
       setCheckingIn(null);
     }

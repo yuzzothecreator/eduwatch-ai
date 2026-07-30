@@ -25,6 +25,7 @@ import {
   IconHistory,
   IconActivity,
   IconArrowRight,
+  IconX,
   BrandLogo
 } from '@/components/icons';
 import ThemeToggle from '@/components/theme-toggle';
@@ -264,6 +265,10 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [activeTab, setActiveTab] = useState('overview');
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [scanInfo, setScanInfo] = useState(null);
 
   // Time ticker
   useEffect(() => {
@@ -274,10 +279,18 @@ export default function AdminDashboard() {
   // Auth check & data fetch
   const fetchData = useCallback(async () => {
     try {
-      const [meRes, analyticsRes, alertsRes] = await Promise.all([
+      // Run live missed-session monitor before loading dashboard data
+      const scanRes = await fetch('/api/monitor/scan', { method: 'POST' });
+      if (scanRes.ok) {
+        const scan = await scanRes.json();
+        setScanInfo(scan);
+      }
+
+      const [meRes, analyticsRes, alertsRes, notesRes] = await Promise.all([
         fetch('/api/auth/me'),
         fetch('/api/analytics'),
         fetch('/api/alerts?limit=20&resolved=false'),
+        fetch('/api/notifications?limit=15'),
       ]);
 
       if (!meRes.ok) { router.push('/'); return; }
@@ -289,6 +302,13 @@ export default function AdminDashboard() {
       setData(await analyticsRes.json());
       const alertData = await alertsRes.json();
       setAlerts(alertData.alerts || []);
+
+      if (notesRes.ok) {
+        const notes = await notesRes.json();
+        setNotifications(notes.notifications || []);
+        setUnreadCount(notes.unread || 0);
+      }
+
       setLoading(false);
     } catch {
       router.push('/');
@@ -311,6 +331,19 @@ export default function AdminDashboard() {
   const handleResolveAlert = async (alertId) => {
     await fetch(`/api/alerts/${alertId}/resolve`, { method: 'PUT' });
     fetchData();
+  };
+
+  const handleOpenNotifications = async () => {
+    setShowNotifications((v) => !v);
+    if (!showNotifications && unreadCount > 0) {
+      await fetch('/api/notifications', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ all: true }),
+      });
+      setUnreadCount(0);
+      setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    }
   };
 
   if (loading) {
@@ -398,6 +431,12 @@ export default function AdminDashboard() {
             </div>
             <div className="header-subtitle">
               University of Dar es Salaam — CoICT
+              {user?.role === 'hod' && data?.overview?.scope
+                ? ` · ${data.overview.scope}`
+                : ''}
+              {scanInfo?.markedMissed > 0
+                ? ` · Monitor marked ${scanInfo.markedMissed} missed`
+                : ''}
             </div>
           </div>
         </div>
@@ -410,13 +449,43 @@ export default function AdminDashboard() {
             {currentTime.toLocaleTimeString('en-US', { hour12: false })}
           </div>
           <ThemeToggle />
-          <button className="header-btn" onClick={fetchData} title="Refresh">
+          <button className="header-btn" onClick={fetchData} title="Refresh & scan">
             <IconRefresh size={18} />
           </button>
-          <button className="header-btn">
-            <IconBell size={18} />
-            {overview.activeAlerts > 0 && <span className="header-btn-badge">{overview.activeAlerts}</span>}
-          </button>
+          <div style={{ position: 'relative' }}>
+            <button className="header-btn" onClick={handleOpenNotifications} title="Notifications">
+              <IconBell size={18} />
+              {unreadCount > 0 && <span className="header-btn-badge">{unreadCount}</span>}
+            </button>
+            {showNotifications && (
+              <div className="notif-panel glass-card">
+                <div className="notif-panel-header">
+                  <strong>Notifications</strong>
+                  <button className="btn btn-ghost btn-sm" onClick={() => setShowNotifications(false)}>
+                    <IconX size={14} />
+                  </button>
+                </div>
+                <div className="notif-panel-body">
+                  {notifications.length === 0 && (
+                    <div className="empty-state" style={{ padding: '24px' }}>
+                      <div className="empty-state-text">No notifications yet</div>
+                    </div>
+                  )}
+                  {notifications.map((n) => (
+                    <div className={`notif-item ${n.is_read ? '' : 'unread'}`} key={n.id}>
+                      <div className="notif-title">{n.title}</div>
+                      <div className="notif-message">{n.message}</div>
+                      <div className="notif-time">
+                        {new Date(n.created_at).toLocaleString('en-US', {
+                          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 

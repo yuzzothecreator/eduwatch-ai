@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { findAll, findOne, query } from '@/lib/database';
+import { findAll, findOne } from '@/lib/database';
 import { requireAuth } from '@/lib/auth';
+import { filterSessionsByScope } from '@/lib/scope';
 
 export async function GET(request) {
   const auth = requireAuth(request);
@@ -10,17 +11,12 @@ export async function GET(request) {
   const day = searchParams.get('day');
   const teacherId = searchParams.get('teacher_id');
 
-  let sessions = findAll('sessions');
+  let sessions = findAll('sessions').filter((s) => s.is_active);
 
-  // Filter active
-  sessions = sessions.filter(s => s.is_active);
+  if (day) sessions = sessions.filter((s) => s.day_of_week === day);
+  if (teacherId) sessions = sessions.filter((s) => s.teacher_id === parseInt(teacherId));
 
-  if (day) sessions = sessions.filter(s => s.day_of_week === day);
-  if (teacherId) sessions = sessions.filter(s => s.teacher_id === parseInt(teacherId));
-  if (auth.user.role === 'teacher') sessions = sessions.filter(s => s.teacher_id === auth.user.id);
-
-  // Enrich with teacher and venue info
-  sessions = sessions.map(s => {
+  sessions = sessions.map((s) => {
     const teacher = findOne('users', { id: s.teacher_id });
     const venue = s.venue_id ? findOne('venues', { id: s.venue_id }) : null;
     return {
@@ -32,6 +28,7 @@ export async function GET(request) {
     };
   });
 
+  sessions = filterSessionsByScope(auth.user, sessions);
   sessions.sort((a, b) => a.scheduled_start.localeCompare(b.scheduled_start));
 
   return NextResponse.json({ sessions });
